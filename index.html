@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GAT — Groupe Aïcha Togola | Multiservices</title>
+  <meta name="description" content="GAT - Vente & location de voitures, import-export, maintenance auto, transport et immobilier. Abidjan, Cocody Angré. Contact : 0757329048" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width='100' height='100' fill='%23000000'/><text x='50' y='55' font-size='50' text-anchor='middle' fill='%23FFD700' font-family='Arial'>G</text></svg>">
+  <style>
+    /* ---------- Variables ---------- */
+    :root{
+      --bg:#080808;
+      --panel: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+      --accent: #D4AF37; /* gold */
+      --muted: #bdbdbd;
+      --glass-border: rgba(255,255,255,0.06);
+      --radius: 14px;
+      --max-width: 1200px;
+      --nav-height: 100px;
+    }
+    /* ---------- Base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.04), transparent),
+                  linear-gradient(180deg, rgba(10,10,10,1), rgba(2,2,2,1));
+      color:#f5f5f5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-top: var(--nav-height);
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    /* ---------- Container ---------- */
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:2rem;
+    }
+
+    /* ---------- Nav ---------- */
+    header.navbar{
+      position:fixed;
+      top:0; left:0; right:0;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 1.25rem;
+      z-index:999;
+      backdrop-filter: blur(6px) saturate(1.1);
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .brand{
+      display:flex;
+      gap:0.75rem;
+      align-items:center;
+      font-weight:700;
+      letter-spacing:0.6px;
+    }
+    .logo{
+      width:46px;height:46px;
+      border-radius:10px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(212,175,55,0.06));
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(212,175,55,0.12);
+      gap: 2;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 -2px 6px rgba(0,0,0,0.4);
+    }
+    .logo svg{fill:var(--accent)}
+    nav.main-nav{
+      display:flex;gap:1rem;align-items:center;
+    }
+    nav.main-nav a{padding:0.45rem 0.7rem;border-radius:8px;font-weight:600;color:var(--muted);font-size:0.95rem}
+    nav.main-nav a:hover{color:#fff;background:rgba(255,255,255,0.02)}
+    .cta{
+      display:inline-flex;
+      gap:0.6rem;
+      align-items:center;
+      background: linear-gradient(90deg, rgba(212,175,55,0.15), rgba(212,175,55,0.06));
+      color:var(--accent);
+      padding:0.55rem 0.85rem;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,0.18);
+      font-weight:700;
+      box-shadow: 0 4px 18px rgba(212,175,55,0.06);
+    }
+    .cta .dot{
+      width:10px;height:10px;background:var(--accent);border-radius:50%;
+      box-shadow:0 6px 18px rgba(212,175,55,0.15);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      position:relative;
+      min-height:78vh;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      align-items:center;
+      gap:2rem;
+      margin-bottom:2.5rem;
+    }
+
+    .hero-left{
+      padding:2rem 2.5rem;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.7), inset 0 -6px 24px rgba(255,255,255,0.01);
+      border: 1px solid var(--glass-border);
+      transform: translateY(0);
+    }
+    .eyebrow{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1.6px;font-size:0.78rem;margin-bottom:0.6rem}
+    h1{
+      font-size:clamp(2rem, 4vw, 3.1rem);
+      margin:0 0 0.7rem 0;
+      line-height:1.02;
+      letter-spacing:-0.02em;
+      color:linear-gradient;
+      background: linear-gradient(90deg, #fff 0%, #f8f8f0 20%, #d6c68c 60%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{
+      color:var(--muted);
+      margin-bottom:1.4rem;
+      font-size:1.05rem;
+    }
+    .hero-ctas{display:flex;gap:0.8rem;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:0.7rem;
+      padding:0.7rem 1rem;border-radius:10px;font-weight:700;
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:#fff;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+    .btn.whatsapp{
+      background: linear-gradient(90deg, rgba(37,211,102,0.12), rgba(37,211,102,0.06));
+      color:#eafaf1;
+      border:1px solid rgba(37,211,102,0.14);
+    }
+    .small-meta{display:flex;gap:1rem;align-items:center;margin-top:1.4rem;color:var(--muted);font-weight:600}
+
+    /* ---------- Hero-right card ---------- */
+    .hero-right{
+      position:relative;
+      height:480px;
+      border-radius:18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55));
+      box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+    }
+    .hero-right .grid{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:8px;
+      padding:12px;
+    }
+    .card-img{
+      position:relative;
+      height:230px;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      background-size:cover;background-position:center;
+      transform:translateY(0);
+    }
+    .card-img::after{
+      content:'';
+      position:absolute;left:0;right:0;bottom:0;height:60%;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,0.6));
+    }
+    .card-label{
+      position:absolute;left:14px;bottom:14px;color:#fff;font-weight:700;font-size:0.95rem;
+      text-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- Sections ---------- */
+    section.section{
+      padding:2.2rem 0 3.2rem;
+    }
+    .section-title{
+      display:flex;align-items:end;gap:1rem;margin-bottom:1.2rem;
+    }
+    .section-title h2{margin:0;font-size:1.5rem}
+    .underline{
+      height:6px;width:90px;border-radius:6px;background:linear-gradient(90deg,var(--accent), rgba(212,175,55,0.5));
+      box-shadow: 0 10px 30px rgba(212,175,55,0.06);
+    }
+
+    /* Services grid */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.2rem;
+    }
+    .service{
+      background:var(--panel);
+      padding:1.2rem;
+      border-radius:14px;border:1px solid var(--glass-border);
+      display:flex;gap:1rem;align-items:flex-start;
+      transition:transform .28s cubic-bezier(.16,.84,.48,1), box-shadow .28s;
+      cursor:default;
+    }
+    .service:hover{transform:translateY(-10px);box-shadow:0 30px 50px rgba(0,0,0,0.6)}
+    .service svg{width:44px;height:44px;flex-shrink:0;opacity:0.95}
+    .service h3{margin:0;font-size:1.05rem}
+    .service p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    /* Portfolio */
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .portfolio-item{
+      position:relative;border-radius:12px;overflow:hidden;height:220px;border:1px solid rgba(255,255,255,0.03);
+      background-size:cover;background-position:center;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+    }
+    .portfolio-overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.6));transition:transform .28s;
+      display:flex;align-items:flex-end;padding:14px;
+    }
+    .portfolio-item:hover .portfolio-overlay{transform:translateY(-6px)}
+    .portfolio-overlay h4{margin:0;color:#fff;font-weight:700}
+    .portfolio-overlay p{margin:6px 0 0;color:var(--muted);font-size:0.9rem}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:1rem;flex-wrap:wrap}
+    .testimonial{flex:1 1 32%;background:var(--glass);padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .quote{font-size:0.95rem;color:var(--muted);margin:0 0 0.8rem 0}
+    .author{font-weight:800;color:#fff;font-size:0.95rem}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:1.2rem}
+    .contact-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:1.2rem;border:1px solid var(--glass-border);
+    }
+    .contact-row{display:flex;gap:0.8rem;align-items:center;margin-bottom:0.8rem}
+    .contact-row svg{width:26px;height:26px;flex-shrink:0;opacity:0.95}
+    .phone{color:var(--accent);font-weight:800}
+
+    form.contact-form{display:flex;flex-direction:column;gap:0.9rem}
+    input[type="text"], input[type="email"], textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:0.8rem;border-radius:8px;color:#fff;
+      outline:none;resize:vertical;
+    }
+    input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.3)}
+    .submit-row{display:flex;gap:0.8rem;align-items:center}
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent), rgba(212,175,55,0.9));
+      color:#000;padding:0.85rem 1rem;border-radius:10px;font-weight:800;border:none;cursor:pointer;
+      box-shadow:0 12px 28px rgba(212,175,55,0.12);
+    }
+
+    /* Footer */
+    footer.site-footer{padding:2rem 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:2rem}
+    .footer-grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+
+    /* ---------- Small screens ---------- */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;padding:1rem}
+      .hero-right{height:360px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .container{padding:1rem}
+    }
+    @media (max-width:600px){
+      nav.main-nav{display:none}
+      .hero-left{padding:1.2rem}
+      .hero-right{display:none}
+      .services-grid{grid-template-columns:1fr}
+      .testimonial{flex:1 1 100%}
+      .logo{width:40px;height:40px}
+      body{padding-top:64px}
+    }
+
+    /* ---------- Micro animations ---------- */
+    .floaty{animation:floaty 6s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+    .fade-up{opacity:0;transform:translateY(12px);transition:opacity .7s ease, transform .7s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar" role="banner">
+    <div class="brand" aria-label="GAT - Groupe Aïcha Togola">
+      <div class="logo" title="GAT">
+        <!-- simple monogram -->
+      <img src="/logo.jpg" width="100" height="100" healt="" />
+      </div>
+      <div>
+        <div style="font-weight:800;font-size:0.95rem">GAT</div>
+        <div style="font-size:0.78rem;color:var(--muted)">Groupe Aïcha Togola</div>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#avis">Témoignages</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="https://wa.me/2250757329048" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <span class="dot"></span> WhatsApp
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="container hero" aria-labelledby="hero-heading">
+      <div class="hero-left fade-up" id="left-hero">
+        <div class="eyebrow">Multiservices • Abidjan</div>
+        <h1 id="hero-heading">GAT — Excellence en vente, transport & immobilier</h1>
+        <p class="lead">Groupe Aïcha Togola combine expertise automobile, logistique d’import-export et solutions immobilières. Fiables, rapides et professionnels — nous livrons la qualité.</p>
+
+        <div class="hero-ctas">
+          <a class="btn" href="#contact"><svg width="18" viewBox="0 0 24 24" fill="none" style="opacity:0.9"><path d="M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Nous contacter</a>
+          <a class="btn whatsapp" href="https://wa.me/2250757329048" target="_blank" rel="noopener noreferrer">
+            <!-- whatsapp SVG -->
+            <svg width="18" viewBox="0 0 24 24" fill="none"><path d="M20.366 3.634A11.97 11.97 0 0 0 12 0a11.98 11.98 0 0 0-10.33 6.26C.81 9.594.6 13.76 2.72 16.98l-1.36 4.98 5.16-1.36c3.22 2.12 7.39 1.91 10.34-.62A11.98 11.98 0 0 0 24 12c0-1.64-.28-3.22-.634-4.62z" fill="#25D366"/></svg>
+            Écrire sur WhatsApp
+          </a>
+        </div>
+
+        <div class="small-meta">
+          <div><strong>Gérant :</strong> Stéphane Ouattara</div>
+          <div><strong>Tél :</strong> <a class="phone" href="tel:+2250757329048">+225 0757329048</a></div>
+        </div>
+      </div>
+
+      <aside class="hero-right floaty" aria-hidden="true">
+        <div class="grid">
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1549921296-3b5a2a6a5b01?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=b1a6e8f8f65e72a0cc2e0b3b5f2a6a14');">
+            <div class="card-label">Vente de véhicules</div>
+          </div>
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6e2d8f6f9f813d9a8f8d2d3d3ecd2b7c');">
+            <div class="card-label">Location & flotte</div>
+          </div>
+
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=defc6b6adbb17f1a2b9590b1d4a3f8ad');">
+            <div class="card-label">Import – Export</div>
+          </div>
+          <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7d8b6f6a8a1b0b29d1c8f2e1a7a6c3e3');">
+            <div class="card-label">Immobilier</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="container section" id="services">
+      <div class="section-title">
+        <h2>Nos services</h2>
+        <div class="underline" aria-hidden="true"></div>
+      </div>
+
+      <div class="services-grid">
+        <div class="service fade-up">
+          <svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M3 13v-2c0-1.1.9-2 2-2h1l1 2h8l1-2h1c1.1 0 2 .9 2 2v2" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Vente de voitures</h3>
+            <p>Voitures sélectionnées et préparées par nos experts — transparence totale sur l'historique et la qualité.</p>
+          </div>
+        </div>
+
+        <div class="service fade-up">
+          <svg viewBox="0 0 24 24"><path d="M3 10h18v6H3z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Location & flotte</h3>
+            <p>Location courte et longue durée avec options livraison et gestion flotte pour professionnels.</p>
+          </div>
+        </div>
+
+        <div class="service fade-up">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16 4.5 20l2-7L1 9h7z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Import – Export</h3>
+            <p>Réseau international pour l'import et l’export de véhicules et marchandises, formalités comprises.</p>
+          </div>
+        </div>
+
+        <div class="service fade-up">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M4 6v11.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5V6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Maintenance automobile</h3>
+            <p>Entretien, réparations et contrôle qualité pour garantir sécurité et longévité.</p>
+          </div>
+        </div>
+
+        <div class="service fade-up">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          <div>
+            <h3>Transport & logistique</h3>
+            <p>Solutions de transport fiables pour particuliers et entreprises, route & acheminement sécurisé.</p>
+          </div>
+        </div>
+
+        <div class="service fade-up">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          <div>
+            <h3>Immobilier</h3>
+            <p>Achat, vente et gestion de biens : solutions sur-mesure pour vente ou investissement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="container section" id="portfolio">
+      <div class="section-title">
+        <h2>Portfolio / Réalisations</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item" style="background-image:url('https://images.unsplash.com/photo-1511914265873-0f1a9f0a1d3f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=87f2f8b8a7c3c1a3f9e2a8c0c7b7a7e9');">
+          <div class="portfolio-overlay">
+            <div>
+              <h4>Véhicule vendu</h4>
+              <p>Livraison garantie et papier en ordre.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" style="background-image:url('https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=581a2c0b2e3f8b1290cc6b7f4a9a7f4a');">
+          <div class="portfolio-overlay">
+            <div>
+              <h4>Contrat transport</h4>
+              <p>Opération logistique internationale réussie.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item" style="background-image:url('https://images.unsplash.com/photo-1505691723518-36a2031a73a0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3da7d7d6f2f3a0e6b2a1f4e7b1c2a8f9');">
+          <div class="portfolio-overlay">
+            <div>
+              <h4>Bien immobilier</h4>
+              <p>Vente d'un appartement haut standing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <section class="container section" id="why">
+      <div class="section-title">
+        <h2>Pourquoi choisir GAT</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div style="display:flex;gap:1rem;align-items:stretch;flex-wrap:wrap">
+        <div style="flex:1 1 45%;background:var(--panel);padding:1.2rem;border-radius:12px;border:1px solid var(--glass-border)">
+          <h3 style="margin-top:0">Professionnalisme & transparence</h3>
+          <p style="color:var(--muted)">Chaque transaction est documentée. Nous priorisons l'honnêteté, l'inspection complète et le service après-vente.</p>
+        </div>
+        <div style="flex:1 1 45%;background:linear-gradient(180deg, rgba(212,175,55,0.06), rgba(212,175,55,0.02));padding:1.2rem;border-radius:12px;border:1px solid rgba(212,175,55,0.06)">
+          <h3 style="margin-top:0">Réseau & rapidité</h3>
+          <p style="color:var(--muted)">Réseau d’import/export, accès aux meilleures offres et logistique optimisée pour une livraison rapide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container section" id="avis">
+      <div class="section-title">
+        <h2>Témoignages</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="testimonials">
+        <div class="testimonial fade-up">
+          <p class="quote">"Service rapide, la voiture correspondait exactement à la description. Merci GAT !"</p>
+          <div class="author">— A. Kouadio</div>
+        </div>
+
+        <div class="testimonial fade-up">
+          <p class="quote">"Excellent suivi pour l'importation. Documents et livraison impeccables."</p>
+          <div class="author">— S. Traoré</div>
+        </div>
+
+        <div class="testimonial fade-up">
+          <p class="quote">"Location professionnelle et équipe très flexible. Je recommande."</p>
+          <div class="author">— M. Yao</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="container section" id="contact" aria-labelledby="contact-heading">
+      <div class="section-title">
+        <h2 id="contact-heading">Contact</h2>
+        <div class="underline"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Entrer en contact</h3>
+          <p style="color:var(--muted)">Remplissez le formulaire ou contactez-nous directement via téléphone ou WhatsApp.</p>
+
+          <form class="contact-form" id="contactForm" onsubmit="return handleForm(event)">
+            <input type="text" id="name" placeholder="Votre nom" required />
+            <input type="email" id="email" placeholder="Votre email" required />
+            <input type="text" id="subject" placeholder="Sujet" />
+            <textarea id="message" rows="5" placeholder="Votre message..." required></textarea>
+
+            <div class="submit-row">
+              <button class="btn primary" type="submit">Envoyer le message</button>
+              <a class="btn whatsapp" href="https://wa.me/2250757329048" target="_blank" rel="noopener noreferrer">
+                <svg width="16" viewBox="0 0 24 24" fill="none"><path d="M20.366 3.634A11.97 11.97 0 0 0 12 0a11.98 11.98 0 0 0-10.33 6.26C.81 9.594.6 13.76 2.72 16.98l-1.36 4.98 5.16-1.36c3.22 2.12 7.39 1.91 10.34-.62A11.98 11.98 0 0 0 24 12c0-1.64-.28-3.22-.634-4.62z" fill="#25D366"/></svg>
+                Chat WhatsApp
+              </a>
+            </div>
+          </form>
+
+          <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:1rem 0" />
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M3 10h18v6H3z" stroke="currentColor" stroke-width="1.2" fill="none" /></svg>
+            <div>
+              <div style="font-size:0.9rem;color:var(--muted)">Gérant</div>
+              <div style="font-weight:800">Stéphane Ouattara</div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M3 6h18M4 6v11.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5V6" stroke="currentColor" stroke-width="1.1"/></svg>
+            <div>
+              <div style="font-size:0.9rem;color:var(--muted)">Téléphone</div>
+              <div style="font-weight:800"><a class="phone" href="tel:+2250757329048">+225 0757329048</a></div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16 4.5 20l2-7L1 9h7z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+            <div>
+              <div style="font-size:0.9rem;color:var(--muted)">Adresse</div>
+              <div style="font-weight:800">Abidjan, Cocody Angré</div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M4 6h16M4 12h10" stroke="currentColor" stroke-width="1.1"/></svg>
+            <div>
+              <div style="font-size:0.9rem;color:var(--muted)">Réseau social</div>
+              <div style="font-weight:800">TikTok : Mr belle voiture</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAP -->
+        <aside style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)">
+          <!-- Simple embed centered on Abidjan Cocody Angré (utiliser votre clef / iframe google maps account si besoin) -->
+          <iframe
+            src="https://www.google.com/maps?q=Abidjan%20Cocody%20Angr%C3%A9&output=embed"
+            style="width:100%;height:100%;min-height:360px;border:0;"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Carte - Abidjan Cocody Angré"></iframe>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer container" role="contentinfo">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.8rem">
+            <div class="logo" style="width:48px;height:48px;border-radius:12px"><svg viewBox="0 0 48 48" width="34" height="34" xmlns="http://www.w3.org/2000/svg"><path d="M10 36 V12 H20 C24 12 30 12 34 18 C38 24 32 36 20 36 Z" fill="#D4AF37"/></svg></div>
+            <div>
+              <div style="font-weight:800">GAT</div>
+              <div style="font-size:0.9rem;color:var(--muted)">Groupe Aïcha Togola</div>
+            </div>
+          </div>
+          <p style="margin-top:10px;color:var(--muted)">© <span id="year"></span> GAT — Tous droits réservés.</p>
+        </div>
+
+        <div style="text-align:right">
+          <div style="color:var(--muted)">Contact rapide</div>
+          <div style="margin-top:8px">
+            <a href="https://wa.me/2250757329048" class="cta" target="_blank" rel="noopener noreferrer"><span class="dot"></span>WhatsApp</a>
+            <a href="tel:+2250757329048" class="btn" style="margin-left:8px">Appeler</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection observer for fade-up elements
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target) }
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    // Contact form handler (demo only) - does not submit to server.
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message){
+        alert('Veuillez remplir votre nom, email et message.');
+        return false;
+      }
+
+      // Build a pre-filled WhatsApp message as fallback contact option
+      const waText = encodeURIComponent(
+        `Bonjour GAT,%0AJe m'appelle ${name}.%0AEmail: ${email}%0ASujet: ${subject || '-'}%0A%0AMessage: ${message}`
+      );
+      const waUrl = 'https://wa.me/2250757329048?text=' + waText;
+
+      // Show a friendly confirmation and open WhatsApp if user wants
+      if(confirm('Message prêt. Voulez-vous l’envoyer via WhatsApp ? (Si non, vous pouvez copier le message.)')){
+        window.open(waUrl, '_blank');
+      } else {
+        // copy to clipboard
+        navigator.clipboard?.writeText(`Nom: ${name}\nEmail: ${email}\nSujet: ${subject}\nMessage:\n${message}`).then(()=> alert('Message copié dans le presse-papiers. Vous pouvez le coller dans votre messagerie.'), ()=> alert('Impossible de copier — ouvrez WhatsApp manuellement: ' + waUrl));
+      }
+
+      // reset form
+      document.getElementById('contactForm').reset();
+      return false;
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const h = this.getAttribute('href');
+        if(h.length > 1){
+          e.preventDefault();
+          const target = document.querySelector(h);
+          target?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Micro UX: highlight CTA on scroll
+    const hero = document.querySelector('#left-hero');
+    window.addEventListener('scroll', () => {
+      const navCTA = document.querySelector('.cta');
+      if(window.scrollY > 120){
+        navCTA.style.transform = 'scale(0.98)';
+      } else navCTA.style.transform = 'scale(1)';
+    });
+  </script>
+</body>
+</html>
